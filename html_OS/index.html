@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Memory Management System</h1>
+        </header>
+
+        <main>
+            <div class="dashboard-grid">
+                <!-- Quick Stats -->
+                <section class="quick-stats">
+                    <div class="stat-card">
+                        <h3>Total Memory</h3>
+                        <p id="totalMemory">0 MB</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Used Memory</h3>
+                        <p id="usedMemory">0 MB</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Free Memory</h3>
+                        <p id="freeMemory">0 MB</p>
+                    </div>
+                </section>
+
+                <!-- Memory Operations -->
+                <section class="operations">
+                    <h2>Memory Operations</h2>
+                    <div class="operation-form">
+                        <div class="input-group">
+                            <label for="allocationSize">Size (bytes):</label>
+                            <input type="number" id="allocationSize" min="1" max="1048576" value="16">
+                        </div>
+                        <div class="input-group">
+                            <label for="allocationStrategy">Allocation Strategy:</label>
+                            <select id="allocationStrategy">
+                                <option value="first-fit">First Fit</option>
+                                <option value="best-fit">Best Fit</option>
+                                <option value="worst-fit">Worst Fit</option>
+                                <option value="buddy">Buddy System</option>
+                            </select>
+                        </div>
+                        <div class="button-group">
+                            <button id="allocateBtn" class="btn primary">Allocate</button>
+                            <button id="deallocateBtn" class="btn secondary">Deallocate</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Memory Usage Chart -->
+                <section class="memory-usage">
+                    <h2>Memory Usage</h2>
+                    <div class="chart-container">
+                        <canvas id="memoryUsageChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Performance Analysis -->
+                <section class="performance-analysis">
+                    <h2>Performance Analysis</h2>
+                    <div class="analysis-grid">
+                        <!-- Strategy Performance -->
+                        <div class="strategy-performance">
+                            <!-- <h3>Strategy Performance</h3> -->
+                            <!-- <div class="chart-container">
+                                <canvas id="strategyPerformanceChart"></canvas>
+                            </div> -->
+                            <div class="recommendation">
+                                <h4>Recommended Strategy:</h4>
+                                <p id="recommendedStrategy">FIRST FIT</p>
+                            </div>
+                        </div>
+
+                        <!-- Performance Metrics -->
+                        <div class="performance-metrics">
+                            <h3>Performance Metrics</h3>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <h4>Allocation Time</h4>
+                                    <p id="allocationTime">0 ms</p>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>Deallocation Time</h4>
+                                    <p id="deallocationTime">0 ms</p>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>Fragmentation</h4>
+                                    <p id="fragmentation">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 
